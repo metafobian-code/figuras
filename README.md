@@ -26,6 +26,7 @@ Una narradora que, con un módem antiguo y una facultad de abstracción cultivad
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La página completa: texto, estilos y el script del cambio de tema. No depende de nada más salvo Google Fonts. |
+| `og-image.png` | Imagen de vista previa (1200×630) que aparece al compartir el enlace en redes. |
 | `README.md` | Este archivo. |
 
 ---
