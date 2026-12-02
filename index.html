@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La figura lógica de la velocidad — Samantha GR</title>
+<meta name="description" content="Un módem antiguo, un dispositivo torpe y una facultad de abstracción cultivada como una planta venenosa. Ensayo de Samantha GR (metáfora 404).">
+<meta name="author" content="Samantha GR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="La figura lógica de la velocidad">
+<meta property="og:description" content="Un módem antiguo, un dispositivo torpe y una facultad de abstracción cultivada como una planta venenosa.">
+<meta name="theme-color" content="#111318">
+<script>
+  // Aplica el tema antes de pintar, para evitar un destello del tema equivocado.
+  (function () {
+    var h = new Date().getHours();
+    document.documentElement.setAttribute('data-tema', h >= 7 && h < 19 ? 'dia' : 'noche');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tema de día: 7:00 a 18:59 (hora del lector) */
+  :root, [data-tema="dia"] {
+    --bg: #111318;
+    --text: #ECE8DE;
+    --text-hi: #F6F3EA;
+    --muted: #BDB8AC;
+    --meta: #A29D92;
+    --line: #2B2E35;
+    --accent: #E0A458;
+  }
+  /* Tema de noche: 19:00 a 6:59 (hora del lector) */
+  [data-tema="noche"] {
+    --bg: #0A0E17;
+    --text: #E6E8EE;
+    --text-hi: #F2F4F8;
+    --muted: #B3BACB;
+    --meta: #98A0B3;
+    --line: #252B38;
+    --accent: #8FB8E8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Newsreader', Georgia, serif;
+    transition: background-color 1.2s ease, color 1.2s ease;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: var(--accent); }
+
+  .contenedor { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--meta);
+  }
+  header { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); }
+
+  .etiqueta { display: flex; align-items: center; gap: 10px; }
+  .punto {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    transition: background-color 1.2s ease;
+  }
+
+  .portada {
+    padding: 120px 0 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 880px;
+  }
+  .kicker { margin: 0; color: var(--accent); letter-spacing: 0.12em; }
+  h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--text-hi);
+  }
+  h1 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .entradilla {
+    margin: 0;
+    max-width: 560px;
+    font-size: 21px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-bottom: 96px;
+  }
+  .proposicion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+  }
+  .numero {
+    flex: 0 0 72px;
+    padding-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .proposicion p {
+    flex: 1 1 480px;
+    max-width: 680px;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.7;
+    hyphens: auto;
+  }
+
+  .cierre {
+    border-top: 1px solid var(--line);
+    padding: 120px 0 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+  .cierre p {
+    margin: 0;
+    max-width: 820px;
+    font-size: clamp(30px, 4.4vw, 52px);
+    line-height: 1.2;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-hi);
+  }
+
+  @media (max-width: 600px) {
+    .portada { padding: 72px 0 64px; }
+    .proposicion p { font-size: 19px; }
+    .cierre { padding: 80px 0 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body, .punto { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <header class="mono">
+    <span class="etiqueta"><span class="punto" aria-hidden="true"></span>Ensayo</span>
+    <span>Samantha GR (metáfora 404)</span>
+  </header>
+
+  <section class="portada">
+    <p class="kicker mono">00 — Proposición inicial</p>
+    <h1>La figura lógica <em>de la velocidad</em></h1>
+    <p class="entradilla">Un módem antiguo, un dispositivo torpe y una facultad de abstracción cultivada como una planta venenosa.</p>
+  </section>
+
+  <article>
+    <div class="proposicion">
+      <span class="numero">1</span>
+      <p>Para sentir la delicia y el terror de la velocidad no necesito automóviles veloces ni trenes expresos, ni siquiera las conexiones de fibra óptica simétrica que hoy prometen descargas instantáneas. Tampoco necesito la inmersión total y ubicua de la Web4, ese entorno en el que los objetos, los sensores y la inteligencia artificial se funden con la realidad física sin necesidad de pantallas. Ni el abismo especulativo de la Web5, donde la identidad y la conciencia pretenden descentralizarse y fluir directamente hacia la nube. Me basta un módem antiguo, un dispositivo torpe y la espantosa facultad de abstracción que poseo y cultivo como quien riega una planta venenosa.</p>
+    </div>
+
+    <div class="proposicion">
+      <span class="numero">2</span>
+      <p>Con la red en marcha, sé separar, gracias a un hábito de análisis constante e instantáneo, la idea del dispositivo de la idea de la transferencia de datos. Separo el cuerpo del ordenador, el cable de la electricidad, y hasta la velocidad de su propio vehículo. El mundo, lo sé, no es la totalidad de las cosas sino de los hechos, y la red también se descompone en estados de cosas atómicos e independientes: que un paquete llegue o no llegue no altera nada de lo demás. Así, todos esos conceptos se vuelven hechos reales pero distintos, flotando en un espacio lógico puramente mental.</p>
+    </div>
+
+    <div class="proposicion">
+      <span class="numero">3</span>
+      <p>Después puedo sentirme arrastrada por el flujo, no dentro de la pantalla, sino dentro de su mera velocidad de carga. Y si, cansada, quiero el delirio de la velocidad enorme (el vértigo de la Web4, donde las ciudades parecen pensar por sí solas, o el vértigo mesiánico de la Web5, donde las ideas viajan de mente a mente sin teclados), me basta trasladar la idea a la pura simulación de la velocidad, que no es otra cosa que su figura lógica: comparte su forma, no su materia.</p>
+    </div>
+
+    <div class="proposicion">
+      <span class="numero">4</span>
+      <p>A mi gusto, puedo aumentarla o disminuirla. Puedo llevarla más allá de toda velocidad posible de servidores, satélites y algoritmos cuánticos. Puedo hacer que la información fluya tan deprisa que el tiempo se desplome sobre sí mismo; que el presente absoluto del clic se convierta en eternidad. Porque si la eternidad no es una duración infinita sino la intemporalidad, vive eternamente quien vive en el presente. Y yo vivo, en esa fracción de segundo, una eternidad estéril. Siento la embriaguez de lo que no se mueve, la ilusión de haber conquistado el espacio sin salir de mi habitación: una especie de omnipresencia divina y miserable. Todo está a mi alcance y nada puedo tocar. Y es que no estoy en la red: soy su límite. Como el ojo, que no aparece en el campo visual que contempla, yo no figuro entre los datos que veo pasar. Aquí el solipsismo, llevado hasta el final, coincide con el realismo puro: el yo se encoge hasta ser un punto sin extensión, y solo queda la realidad coordinada con él.</p>
+    </div>
+
+    <div class="proposicion">
+      <span class="numero">5</span>
+      <p>Correr riesgos reales en este maremágnum digital, además de aterrarme, perturba la atención perfecta que presto a mis sensaciones. Si siento la red con recelo no es por miedo a los hackers, a los virus o a la pérdida de datos, sino porque el peligro material me arrastra a la realidad. Me obliga a dejar de ser límite del mundo para convertirme en un hecho más dentro de él, a defender mi identidad física (ese estorbo), y eso me molesta y me despersonaliza. La verdadera esencia de la navegación está en la abstracción, en la ausencia de consecuencias.</p>
+    </div>
+
+    <div class="proposicion">
+      <span class="numero">6</span>
+      <p>Nunca navego más allá de mis límites, hacia donde hay peligro real, hacia las profundidades oscuras de la deep web o las arenas movedizas de la seguridad informática. Le tengo miedo al tedio de los peligros. La adrenalina del riesgo físico es burda; el verdadero éxtasis es puramente cerebral. Lo que no puede navegarse en abstracto, no debe navegarse.</p>
+    </div>
+  </article>
+
+  <section class="cierre">
+    <span class="numero" style="flex: none; padding: 0">7</span>
+    <p>Un ocaso, como la inteligencia artificial, no es más que un fenómeno intelectual.</p>
+  </section>
+
+  <footer class="mono">
+    <span>La figura lógica de la velocidad</span>
+    <span>¿2026?</span>
+  </footer>
+
+</div>
+
+<script>
+  // Revisa la hora cada minuto y cambia de tema al dar las 7:00 o las 19:00.
+  (function () {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function aplicar() {
+      var h = new Date().getHours();
+      var tema = h >= 7 && h < 19 ? 'dia' : 'noche';
+      if (document.documentElement.getAttribute('data-tema') !== tema) {
+        document.documentElement.setAttribute('data-tema', tema);
+      }
+      if (meta) meta.setAttribute('content', tema === 'dia' ? '#111318' : '#0A0E17');
+    }
+    aplicar();
+    setInterval(aplicar, 60000);
+  })();
+</script>
+</body>
+</html>
