@@ -120,6 +120,32 @@
     color: var(--muted);
   }
 
+  .epigrafe {
+    margin: 24px 0 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--accent);
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 1.2s ease;
+  }
+  .epigrafe blockquote {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--text);
+  }
+  .epigrafe figcaption { color: var(--meta); font-size: 12px; }
+  .epigrafe figcaption i { text-transform: none; }
+  .epigrafe .variacion {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
   article {
     display: flex;
     flex-direction: column;
@@ -173,7 +199,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body, .punto { transition: none; }
+    body, .punto, .epigrafe { transition: none; }
   }
 </style>
 </head>
@@ -189,6 +215,11 @@
     <p class="kicker mono">00 — Proposición inicial</p>
     <h1>La figura lógica <em>de la velocidad</em></h1>
     <p class="entradilla">Un módem antiguo, un dispositivo torpe y una facultad de abstracción cultivada como una planta venenosa.</p>
+    <figure class="epigrafe">
+      <blockquote lang="es">El sujeto no pertenece al mundo, sino que es un límite del mundo.</blockquote>
+      <figcaption class="mono">Wittgenstein, <i>Tractatus</i>, 5.632</figcaption>
+      <p class="variacion">Variación sobre un fragmento de Bernardo Soares, <i>Libro del desasosiego</i>.</p>
+    </figure>
   </section>
 
   <article>
