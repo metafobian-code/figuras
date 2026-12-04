@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privilegios de administrador — Samantha GR</title>
+<meta name="description" content="Un mensaje cifrado en siete proposiciones. Pieza de Samantha GR (metáfora 404).">
+<meta name="author" content="Samantha GR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privilegios de administrador">
+<meta property="og:description" content="Un mensaje cifrado en siete proposiciones.">
+<meta property="og:url" content="https://metafobian-code.github.io/figuras/privilegios/">
+<meta property="og:site_name" content="metáfora 404">
+<meta property="og:locale" content="es_MX">
+<link rel="canonical" href="https://metafobian-code.github.io/figuras/privilegios/">
+<meta name="theme-color" content="#111318">
+<script>
+  (function () {
+    var h = new Date().getHours();
+    document.documentElement.setAttribute('data-tema', h >= 7 && h < 19 ? 'dia' : 'noche');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root, [data-tema="dia"] {
+    --bg: #111318; --text: #ECE8DE; --text-hi: #F6F3EA; --muted: #BDB8AC;
+    --meta: #A29D92; --line: #2B2E35; --accent: #E0A458; --cifra: #7E7A72;
+  }
+  [data-tema="noche"] {
+    --bg: #0A0E17; --text: #E6E8EE; --text-hi: #F2F4F8; --muted: #B3BACB;
+    --meta: #98A0B3; --line: #252B38; --accent: #8FB8E8; --cifra: #737B8E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: 'Newsreader', Georgia, serif;
+    transition: background-color 1.2s ease, color 1.2s ease;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: var(--accent); }
+  .contenedor { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  header, footer {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; color: var(--meta);
+  }
+  header { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); }
+  .etiqueta { display: flex; align-items: center; gap: 10px; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: background-color 1.2s ease; }
+  .portada { padding: 120px 0 80px; display: flex; flex-direction: column; gap: 32px; max-width: 880px; }
+  .kicker { margin: 0; color: var(--accent); letter-spacing: 0.12em; }
+  h1 {
+    margin: 0; font-weight: 300; font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.98; letter-spacing: -0.02em; color: var(--text-hi);
+  }
+  h1 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .entradilla { margin: 0; max-width: 560px; font-size: 21px; line-height: 1.55; font-style: italic; color: var(--muted); }
+
+  .acceso {
+    margin-top: 16px; padding: 28px; border: 1px solid var(--line);
+    max-width: 560px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .pista { margin: 0; font-size: 19px; line-height: 1.5; font-style: italic; color: var(--text); }
+  .pista-etiqueta { color: var(--meta); margin: 0; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input {
+    flex: 1 1 220px; background: transparent; border: none; border-bottom: 1px solid var(--meta);
+    color: var(--text-hi); font-family: 'IBM Plex Mono', monospace; font-size: 16px;
+    padding: 10px 2px; outline: none;
+  }
+  input:focus { border-bottom-color: var(--accent); }
+  button {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent);
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 10px 18px; cursor: pointer;
+  }
+  button:hover, button:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .estado { min-height: 1.4em; margin: 0; color: var(--meta); font-size: 12px; }
+  .estado.error { color: var(--accent); }
+
+  article { display: flex; flex-direction: column; gap: 56px; padding-bottom: 96px; }
+  .proposicion { display: flex; flex-wrap: wrap; gap: 8px 48px; }
+  .numero { flex: 0 0 72px; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--accent); }
+  .proposicion p { flex: 1 1 480px; max-width: 680px; margin: 0; font-size: 21px; line-height: 1.7; hyphens: auto; }
+  .cifra {
+    font-family: 'IBM Plex Mono', monospace; font-size: 14px !important; line-height: 1.8 !important;
+    color: var(--cifra); word-break: break-all; hyphens: none !important; user-select: all;
+  }
+  .cierre {
+    border-top: 1px solid var(--line); padding: 120px 0 140px;
+    display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center;
+  }
+  .cierre p {
+    margin: 0; max-width: 820px; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.2;
+    font-style: italic; font-weight: 300; color: var(--text-hi);
+  }
+  .cierre p.cifra { font-style: normal; font-size: 14px !important; max-width: 680px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .portada { padding: 72px 0 56px; }
+    .proposicion p { font-size: 19px; }
+    .cierre { padding: 80px 0 96px; }
+    .acceso { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body, .punto { transition: none; } }
+</style>
+</head>
+<body>
+<!--
+  Este texto no es un texto.
+  Lo que ves es la forma de su ausencia: AES-256-GCM, PBKDF2-SHA256, 600 000 vueltas.
+  No hay puerta trasera. Solo el lenguaje.
+-->
+<div class="contenedor">
+
+  <header class="mono">
+    <span class="etiqueta"><span class="punto" aria-hidden="true"></span><span id="etiqueta">Mensaje cifrado</span></span>
+    <span><a href="../" style="color: inherit; text-decoration: none">Samantha GR (metáfora 404)</a></span>
+  </header>
+
+  <section class="portada">
+    <p class="kicker mono">00 — Acceso restringido</p>
+    <h1>Privilegios <em>de administrador</em></h1>
+    <p class="entradilla">Un mensaje cifrado en siete proposiciones. Solo lo lee quien conoce el lenguaje.</p>
+
+    <div class="acceso" id="acceso">
+      <p class="pista-etiqueta mono">Pista</p>
+      <p class="pista">La clave es el lugar donde crece la hierba verde y terca.</p>
+      <form id="formulario" autocomplete="off">
+        <label for="clave" class="visually-hidden">Clave</label>
+        <input id="clave" name="clave" type="text" spellcheck="false" autocapitalize="off" placeholder="clave">
+        <button id="boton" type="submit">Descifrar</button>
+      </form>
+      <p class="estado mono" id="estado" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <article id="texto"></article>
+
+  <section class="cierre" id="cierre"></section>
+
+  <footer class="mono">
+    <span>Privilegios de administrador</span>
+    <span>¿2026?</span>
+  </footer>
+
+</div>
+
+<script id="datos" type="application/json">{"kdf":"PBKDF2-SHA256","iter":600000,"sal":"+/T4OfXgE4/8GcKqtauMcg==","bloques":[{"iv":"ujVl+sQtbSYkq9WW","ct":"6RherjYYn7WXZkUL3cxEZ2vWvqCgesfxmkdXSW8/OSM5p+U1RNpsjHXGqDkCngY/E6kzUee8L8KpR58EPxotOSGYz9PW9tFrcVRV9BsSBYPc1+3Jp03ZWWsZLB8Dtbn60IX/4uO4Du5aT94Ld1GlGBbs9O8w1t4EsLlqPxDFjOWilVJY6ylDFAMdPB3eAlLuwglxBM8MmtfBzK94WDHKu+5BKPmyD+2qzYutoVWdjXKkDGYENBCnvlh/O+wKhZJxQaanAxnKIU3fa/3JV/8FDpAH/FyXwgejX66w108TtVler2yCTxmVCHeOaVceyIqZ5LbbSBjRZVzghh/sPpRrtLzBeEsIfAGatB3ZkSq3tS/lrc6Tn187/5gPb1Mr6dIvPU5E7bnndx/h31nkRnqcNIMCiWLCWX63hfHAWXX2RFTJCEFiUjzyGlJHUwLzjRJUZioCfwv/vfN5vOjYsihdkUnxHhUOQedWz8D+lFB/W1azg3A/9hIdD7nSP6EQ0VwlkDO8Z/fyAMjbWgJJGspy0PCQNIgTxaN/yHOQCsnojDC7LJFb4tqYYskGXt2pAjV0Rtnfjg=="},{"iv":"6u943h/Obzp3/OEa","ct":"weUbU7GL/6ftim5Q6Q2m5mRIl7YaXw1gFzeMkNTzxrPPEwoWE9p+4yNWO8eIAp8QWgQmUBcO7/vGClHUpJTX8sUaB53KCviqljX9cfTRL8LzR42sl7dOVNCl6BB7SPLK/s9BAVNWAQ62olJRXUZJ7AcKS+yU51YxckMVUapHxH+tZ5atJ5e5MJ+u6Y59xgEkr5Z4LSGuFFaSnvGakMFru87gclSyHlJOqOrmAev5jPryip5rqOIn57bepBzkCWitChwplhODR1EBk+poxx4T8LnnMeiIdRuZJeKi9HwSAPQTL1R49WPhBOExPMW0pU5O8V06K4OPBBMom8xdN5HJmbbWU9gXYc1C6+rP+PyddhsE0RJBuI+W/rBLE+k/bsQJowJ2s6B1awu5Z4452k4Kumv08eN81wgUh8303nDxZq34H4HA7cCcfEGGsvoRfozjbuo676FZULCy/1nqH5PpzYjGY3vuyp7+8MudpoAEXdyaNA+4qKZ7dHLe8s2PHsnMzi4Q2O3JB70ldgoovTfU22PBdRs128tNTMa7nLvwO1DUHpW6EeZPyebKi8/lX4jjwApkEbXAcu/eEed79fMGHHm6cLzTA+yAEEk26pFkvyveAsPUpf1J1RRCazAXhZw2Io/v6I5x2xIUh2zBiFMYOehEvyfXhv3S41pM+fJDJMgh54FBRXmcGPwpfMjvbn2tY9H+qbnS6bY9c17M5htmMFG3TawJbBgEj4/qO9h92ksUfH0FiCdx3xei0QNvIfbAAhkCoeBNfLjzO0vIQPtjxg=="},{"iv":"ke0dHV7CPJ0qtQ7x","ct":"fnzsGQusHsDv3hzIqlEX5c9r3gS+6yL5+i7uGaQQdv/np6SsTLueQVbNe9+XQA92aJUMdkbmPoRDPc43YbSgKe7nbxmy+aVsO5bTFJ0RspBYI3IMGvuPA9tYqZOy0DK06StR+YdAXD0+boiGMoUK41kcyCZ1XwMRj0Oxby895hHyJ2SiIyaOR4DzZ0Fo+fGlV1ayyIYc+CpPF+usQ1aQ/UhuFEW1QwpfZk9um5mQLG7oDzue45Qu9mGEMoJSmGOStgElYk54L/HHeENKkrCFef0C2idZjXU/ezzRPxnLrK+lonrqjMmRiT7rLNVrccobiWPPQ++Z6tAELcYES3PEQV42jgOkTlm3YWlRK209iVABSheygA0xHYILyaXKDyRLTdH6dkxixRDFdW3blERKkugZ9UMG8O0B6kXxqdJ9NvXC/D0qwGZhLo3TM27jJudScZBiPC/DMojW5H3kzwfJDCP3lta+A5ZrP39eQ5YxYYZc0xTLhg+8DKqr8j0n03SDQGXbxzdyxFi701SvSiBWGyzgp6bxmHPqy99Ox0A9C723oNvb3iCXgjGgM5CtDQsTUqC8Y56gSdtvh+uezDR56ARLOImsyuRLUrzSqI66Y1d9MeAbkJqgch/m94m+/5y4MpqdHmm9HCoGNqdMN5ZiEdIdrqpcBquzhFiPxgpOO6FTN8TQPOailiE4b0ENw9N7hJq7oqBA5tdBQr8Mf35Mo+Nnuw9o+56faLO9yVkO1TXp8V0WBBdOKZXoWZoUqJ16NDXE7ej2nHx3/AOKs3FeLTImjj4GCUzc0Wxvir2jTeE0ZpCVdSZxJlGdRSnQaECJZJPGd7uFG3Ca++DUuwEMlhCYT4UI9hAIUd7zyGgs0B5tTS62MUxZznP/rah/J5MIUwcdF6QqzZGLabDPpD50n0I2J/VGGNBusBJdUcAo2JgENlpTTQXMERpYGvGsPt1f6TSpNi3z"},{"iv":"MUICM2JnPMCViWC0","ct":"/TpBQoRL0w5brCa02of/jzH5jlqepjamPM8vC0vQcLcY2cUTGPvZQk5z+BM8un8mBxRCma2ytTv7/S5vO1KbI4/e6YyWeGsH4SSjk3GMVs7sZza9TkfGgvyKKqWByM3nGBL1KfFvNM2/fs7HXaWm97KPbhr3uKEQjO9ZU2icnbHsEa8EoKN32Rakj8jMwtBKu93vmPfL1yZCzStGgP7/zzGBuk4OSGWSCEeNUp+dPnboW1G5T6S8VKFW7drgkm0SmNsVe+yu7mtO2TgxHJAJ0xwYwjRi4vtpghhmSAI5oyGjn1yLyuDyNuVMkY2jIaWFvyUO1TWKFiQPHZ8uFwe3AN9dlO6cUedFFONW6cEsx3iBzwL4hO+pYvbqa5Rm36NI+Fp8L2KYnbYBwpxQeE/lGTvNStZYCA/MOQkvT4MzGtRBa5aSrfjnuVVHZTB3VBGvWzm42Wizc1cwdCMFxJHmP/4pIhMqvdSrGyuL9xR8XbjZfRC2320vO1apreYJG8F9ltxccMYnrQH6YwDDphWnBQ45dprNq2wWUkwUfZiHeSBMpqEIWq5dKf4eA465Pkv8Qbp/XTN2hb8GCUO83oh0/Y66NlbmdVpqxs7ReS9TLqSe0DNgVFD/b+eMHG8VmFjoMv36gnNrP4NbPxZ6rxTKj0BVtuNJ+wiSCHJaTHWAWxVCvRHjhxpMFSRv2UONAWCUR+hIK9dw9HEs5UtCwKrFv+pS2hmPaF1zS/HD0cNirWmyjqzA7rYHsvchns+cFNTZLRWp/nIAZnOOHD3V+XUJfNCvMmeEBlJPzWbFe9cNChoLqOSgcBj5mDFHcEc7u+TJiYOaf+vBsqFgbKBvRi0jqGoCdSV935FJKe4FMx6cGSWBTrlZfi2IytBo4mQAicmqhMnZp9a4FWO9wde+gb7SG6VwB4U3qB1anDW46gkcy35PrWmy9pfzo7BDvMYvzQClNLK0LGATl4g6ZM4mKQ1sWWFNU+FYJSlHoHrGqAMSvQ96N0o3"},{"iv":"eUtj+JLJMnKXfqtj","ct":"EDVVjEszuSryBtUB7/g0Bgas2VRsw8bEHXSfn2dAvEE5PIafkym179pVAjjR/LoFYPC3O5YQCmln86WccU69V0OgkEnTyaQgJdQ1rIGTMv6/FB7CcGDsukYlR1BDlDetCLs74NRZG42FyTgMtVWmWFHvubX0j2tUssnHG+/OTpP48MLXD4wkyaBEWD2/uO1Nz7XeL31bVibPUj0w05f/ELtZuKWZGTUUJx4X9HBqCrf9pdkS5336mB0qEIcVn4aHB4fq1wRmS7AtUh3yk1ATDblcB7h1a2YcjUzIGKO6nkFwEWl+0ON1k89hZ7V4GZnrwqCoXXfRBB9JHKZt/V4tn3S1u7b6Zoy2HT7WCCLD0vw6UCcO10S1No8ou8aoT+5BieJbDrXZUJphkbXs/vM+faVPGCRfE26R6QgO9ieFHIvbs5tkYy9h0QyIldK9DKbsMGx3c8CbONkuSvepFOkVICKjW4TjR1M+430ku0ktj6YWoafedcYbMK6woXmNiVg/YjMMddWnVk/I81AzZu/7tM4NG+5rLNbkx8hsQ80BIQ4G5D97yfP4tMv9GatcCqYDpyzNtaHJWnMRDZru9nQV1S/a/eFtfsylDfgKA4GeG8LURl8g5oE39QosyxBCgD/aucXYrVguNZqXU+m7bWVY+L3461pVPy3XaUjIbJJhhtnhQyDBj5rTL2TN5dauuq9mJsEPkljeHLJM57it18wzq4AKjuqZ+2xHmy575dhlsc1GPWWT80ntMRy1d7zcpGgg4rwNCoqAet2g6mU7JtsdzEw2VO8McPNBF9slnOY1sSECueU0FuE9Sf3/AkuMJERLH5byKkTLTeEFY2of5aX0WQzf9hCXEseX2LF15ukgK37yA/M4tLDQaPakhy7fwLKn2cbiAfJ4MYoUFttWefCxOwYOsDsjzi/6vqsvTLI9udF2qGky049rdJbe/sWE25dwd/qXU2SOOjO+sYDXwy185Trn/axzWbKnn5YcKfOeuoPJFdy1VnayJnRp622JOE6MDUmoeUeHtgrEIWNJ7/pULuygW+6Nwyq1DXEyCrXd+IXytG0bPZGHLpOF/nKPQ6MV1TvPvg3b7ceGKCoQxWwa/X6S2VbvXyVnbm94ZaP6XaIN+W6ZyP4vabRo9q8FSVp3fNrp2w5H58UuQLoO9zEjJ0NFWC4="},{"iv":"SFQTMwF8sP5dk19Z","ct":"E7srPHrQrwUbVJ/6KoKSEPgTwQPkjWYvzLf1yTCfZCsdy8KgP6lpe8kFF+zpi1WfkY1/5Qr6vMubRPHJZ6M4HGtr+u9UoMW3RNQjlxYPdgmQrjL3khb9FARR2ah1dwoBwOpz/IvvUXVZSGaSfEaEGKlkn2lOFSqrD5sv1Tw9nwb6gHFXMYdVj5MSi3egoH8A6T/7EQt5zyXOe8ANloH1RI07FSa58/2trRgI3V8+YpT4zac8cwjh3mtP6G6NzWwzwt+UvNNYxsuSpqdXwQEOlkS/yY8kX4hfIsSK1U7ibrlfPpJn5TPtye4s14rMF+JbhSEiDqbCH4lk/nz30a+fb0dfigPvvZ7SReMtRyNAH8fEBYs6HGnM3Sq9RQhlk4jW0WshpKXinev+k6K7pBguSzI9BlZOQxDGK7oV3ks7MaGpSgXxpH7uu3vitnj+YuLbSwLftvjkjByuzod7ZmyQ9gc30XsfokUzJ95aoN2kgZ00/Wpz8ySXe4P3PwCndnbAnBO67wPREg82GPtd3mhnE9dEPuSEwEG2cdtX9pbBAeNAmHbES9vvNVxFHlV8dt95PEUnEQNJDz0rNdVaMChA68YHX5sOZySNjCz0C6F9U+Irzz8keSpfv0CRn+tMmkFG9lz/FjlKMRYsegnw9ebhNjxpe9uLSab/0ZPT244fXo5KvvcCqtzO4smq5IVq0+crPnRPviJBMexBwIL3Sb2iURInSlmIvUSsFj/BEHkI8N52DajwVGsHOIYHmNovFoBizFr8DD2FqeJoBNtttQ1H0HqcH/Qam1YvmFpaRkigPOnvgTt7QJMxmZorQkGyWCmzquO9QMAAPn8b8WVp5nqbeoWQb/JA5NLDrmIhSYDkyYcRvR3wYqNhmOulOtQDMKxc/O9A/jmcxgIf7/yFDRlOb9L5uAueiQ=="},{"iv":"6c9hmo2wxA9vjgdq","ct":"wwOenMNWIBDfUOWn0dRRWQSPflToDpkp/LzwWsE8AkwXSU4VhRS5hE+LlhY4MpNExw7/Emqpg7PzE3OVVQlVYzNbQqXPbqyUjdKa0Y9cyph/XP4cDuJ27OFhGIsgQz2wb9rN6G3Xx9DjwYG14F5h4eTU4W0ZJfLL+oCBtYO9XltYF/7oKifY0rX5JniatgH4jxTrLYON1d3TuBu2zI61tvScVqzIrbJiMAE1vQZanUjiY2IVSN4cSUidhwtMR4KBP8mGarXVz7/wWBMzc/wAQ+/EiyUvJsXvWILICGQKIl1NqXiqa2p/KwPORB6S26MuHxBO1Y+oIAvyberx5zCWZzKvVY4PEkGJSWVRrTdEWRmsNn5MBuCSZRrFLVkN8c7k6xWBe3afGU5vMfuShy5PK921ukJDSO1Pl1gaYp25ZoZ8V/BSXUL6VvObUlKj4TWpHfC/zL1vyr4XBXpA+OABvNiucw035NZ/s+uBKDgPdkD6B42+IAud1jxCbwt4QTRa6vgC9TfYveq4NXycKlbI6RbKc9gjKpp/VmHW6dW2HB8im6ryA8bU+1e7Lx1/Biq0JfFLsOVgzg0zoMnk+S++iSn7NGhmSWGef7cqVnQc41D5y0T73seBt1gizAMOcdCu7rkoqqKPhEMbV5SAEF3zRrBN/zyPiZM1urADE3VIRxcX1Tr08NsAjZ8tX7GQMsULOi6Vqma8ohSmZkr86k2/CYUTFKbEpst8y2l2AO3ln/6Iqcfqu/gVpqwlDb06Ugd1ayE+y9ZLRLGAdkQL4KyLrvQHOvknrO1I/b95M9yxC9nDVae2e2/DwmVR+lHWvsiu+hXK7cBh6KB85cPAv8z7CnTsygdA2bx3GBkR4kSEbuz0lA8odvgjo5C7CvC/fz9r6n5cRIgU6hoVuhGZJFQSdYAoyhOX7bIljNn9Yz4p/y3JWMc56NUUwyxTjx9Oag8sBo7LhAmNulATz7601n29mD2i5cR0oEA0PUpXmL2FJV8S7lNcpiClYBYVZLcZYyyidIoD8VeGek7POU0gjoQfODPCfPry+COEyQ0ONsqbPGou+GBoWOFSEACnqKuiUoTd"},{"iv":"TSX3/pi0fT372HUt","ct":"TFVJhi+HM+HEllmfLmoRPqnj8uLpMJWV+9y3sWfyulE/GXYtSLb1FRDaCp/5whSBAkIl/4/8CoO/GBqyIDqCC9gyc54fTZTPPsH3pFVFAoliZnWgNP6lgFZl1sVPYw=="}]}</script>
+<script>
+(function () {
+  var datos = JSON.parse(document.getElementById('datos').textContent);
+  var texto = document.getElementById('texto');
+  var cierre = document.getElementById('cierre');
+  var parrafos = [];
+
+  // Muestra el texto cifrado.
+  datos.bloques.forEach(function (b, i) {
+    var p = document.createElement('p');
+    p.className = 'cifra';
+    p.textContent = b.ct;
+    if (i < datos.bloques.length - 1) {
+      var d = document.createElement('div');
+      d.className = 'proposicion';
+      var n = document.createElement('span');
+      n.className = 'numero';
+      n.textContent = String(i + 1);
+      d.appendChild(n); d.appendChild(p);
+      texto.appendChild(d);
+    } else {
+      cierre.appendChild(p);
+    }
+    parrafos.push(p);
+  });
+
+  function bytes(b64) {
+    var s = atob(b64), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function normalizar(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  }
+  async function derivar(clave) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(clave)), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: bytes(datos.sal), iterations: datos.iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }
+
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var signos = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+
+  function revelar(p, html, esCierre, retraso) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    var plano = tmp.textContent;
+    function terminar() {
+      p.className = '';
+      p.innerHTML = html;
+    }
+    if (quieto) { terminar(); return; }
+    setTimeout(function () {
+      p.className = '';
+      var inicio = performance.now(), dur = 900 + plano.length * 1.2;
+      (function paso(t) {
+        var k = Math.min(1, (t - inicio) / dur);
+        var corte = Math.floor(plano.length * k), s = plano.slice(0, corte);
+        for (var i = corte; i < plano.length; i++) {
+          var c = plano[i];
+          s += c === ' ' ? ' ' : signos[(Math.random() * signos.length) | 0];
+        }
+        p.textContent = s;
+        if (k < 1) requestAnimationFrame(paso); else terminar();
+      })(inicio);
+    }, retraso);
+  }
+
+  var form = document.getElementById('formulario');
+  var estado = document.getElementById('estado');
+  var boton = document.getElementById('boton');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var clave = document.getElementById('clave').value;
+    if (!normalizar(clave)) return;
+    if (!window.crypto || !crypto.subtle) {
+      estado.textContent = 'Este navegador no puede descifrar (se necesita HTTPS).';
+      estado.className = 'estado mono error';
+      return;
+    }
+    boton.disabled = true;
+    estado.className = 'estado mono';
+    estado.textContent = 'Verificando credenciales…';
+    try {
+      var llave = await derivar(clave);
+      var planos = [];
+      for (var i = 0; i < datos.bloques.length; i++) {
+        var b = datos.bloques[i];
+        var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(b.iv) }, llave, bytes(b.ct));
+        planos.push(new TextDecoder().decode(pt));
+      }
+      estado.textContent = 'Acceso concedido.';
+      document.getElementById('etiqueta').textContent = 'Mensaje descifrado';
+      document.getElementById('acceso').style.display = 'none';
+      document.querySelector('.kicker').textContent = '00 — Acceso concedido';
+      planos.forEach(function (h, i) {
+        revelar(parrafos[i], h, i === planos.length - 1, i * 250);
+      });
+    } catch (err) {
+      estado.textContent = 'Acceso denegado. La página que buscas no se encuentra.';
+      estado.className = 'estado mono error';
+      boton.disabled = false;
+    }
+  });
+
+  // Cambio de tema a las 7:00 y a las 19:00.
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function aplicar() {
+    var h = new Date().getHours(), tema = h >= 7 && h < 19 ? 'dia' : 'noche';
+    if (document.documentElement.getAttribute('data-tema') !== tema) document.documentElement.setAttribute('data-tema', tema);
+    if (meta) meta.setAttribute('content', tema === 'dia' ? '#111318' : '#0A0E17');
+  }
+  aplicar(); setInterval(aplicar, 60000);
+})();
+</script>
+</body>
+</html>

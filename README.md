@@ -4,6 +4,10 @@ Ensayo de **Samantha GR (metáfora 404)**, presentado como página web de una so
 
 Una narradora que, con un módem antiguo y una facultad de abstracción cultivada "como quien riega una planta venenosa", experimenta la velocidad como pura forma lógica. El texto es una variación sobre un fragmento de Bernardo Soares (*Libro del desasosiego*, de Fernando Pessoa) y dialoga con la ontología del *Tractatus* de Wittgenstein: el mundo como totalidad de los hechos, el sujeto como límite del mundo y la eternidad como presente. Lo abre un epígrafe del *Tractatus* (5.632).
 
+## Privilegios de administrador
+
+En `privilegios/` está una segunda pieza: un mensaje cifrado en siete proposiciones. El texto se publica solo cifrado (AES-256-GCM, con la clave derivada por PBKDF2-SHA256 en 600 000 vueltas) y se descifra en el navegador del lector. La página da una pista en metáfora; el repositorio no guarda ni el texto original ni la clave. Al escribirla no importan mayúsculas, acentos ni espacios.
+
 ## Diseño
 
 - **Fondo negro siempre**, con dos temas que cambian solos según la hora del lector:
@@ -26,6 +30,7 @@ Una narradora que, con un módem antiguo y una facultad de abstracción cultivad
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La página completa: texto, estilos y el script del cambio de tema. No depende de nada más salvo Google Fonts. |
+| `privilegios/index.html` | La pieza cifrada *Privilegios de administrador*. |
 | `og-image.png` | Imagen de vista previa (1200×630) que aparece al compartir el enlace en redes. |
 | `README.md` | Este archivo. |
 
