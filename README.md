@@ -2,7 +2,7 @@
 
 Ensayo de **Samantha GR (metáfora 404)**, presentado como página web de una sola pieza.
 
-Una narradora que, con un módem antiguo y una facultad de abstracción cultivada "como quien riega una planta venenosa", experimenta la velocidad como pura forma lógica. El texto dialoga con la ontología del *Tractatus* de Wittgenstein: el mundo como totalidad de los hechos, el sujeto como límite del mundo y la eternidad como presente.
+Una narradora que, con un módem antiguo y una facultad de abstracción cultivada "como quien riega una planta venenosa", experimenta la velocidad como pura forma lógica. El texto es una variación sobre un fragmento de Bernardo Soares (*Libro del desasosiego*, de Fernando Pessoa) y dialoga con la ontología del *Tractatus* de Wittgenstein: el mundo como totalidad de los hechos, el sujeto como límite del mundo y la eternidad como presente. Lo abre un epígrafe del *Tractatus* (5.632).
 
 ## Diseño
 
